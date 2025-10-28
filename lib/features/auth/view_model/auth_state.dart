@@ -1,0 +1,15 @@
+part of 'auth_cubit.dart';
+
+@immutable
+sealed class AuthState {}
+
+final class AuthInitial extends AuthState {}
+
+final class GoogleAuthLoading extends AuthState {}
+
+final class GoogleAuthSuccess extends AuthState {}
+
+final class GoogleAuthFailure extends AuthState {
+  final String message;
+  GoogleAuthFailure({required this.message});
+}
