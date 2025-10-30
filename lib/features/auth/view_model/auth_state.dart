@@ -7,7 +7,11 @@ final class AuthInitial extends AuthState {}
 
 final class GoogleAuthLoading extends AuthState {}
 
-final class GoogleAuthSuccess extends AuthState {}
+final class GoogleAuthSuccess extends AuthState {
+  final UserModel userModel;
+
+  GoogleAuthSuccess({required this.userModel});
+}
 
 final class GoogleAuthFailure extends AuthState {
   final String message;

@@ -109,6 +109,16 @@ class AppThemes {
           return Colors.grey.withOpacity(0.3);
         }),
       ),
+      snackBarTheme: SnackBarThemeData(
+        behavior: SnackBarBehavior.floating,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        elevation: 3,
+        contentTextStyle: const TextStyle(
+          fontSize: 15,
+          fontWeight: FontWeight.w500,
+          color: AppThemes.lightOnPrimary,
+        ),
+      ),
     );
   }
 }

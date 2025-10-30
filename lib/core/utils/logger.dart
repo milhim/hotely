@@ -12,17 +12,18 @@ class Logger {
     return '🔹';
   }
 
-  static void _log<T>({
-    required String message,
-    Level level = Level.info,
-  }) {
+  static void _log<T>({required String message, Level level = Level.info, StackTrace? stackTrace}) {
     final emoji = _getEmoji(level);
     final time = DateTime.now().toIso8601String().split('T').last;
     debugPrint('$emoji [${level.name}] $time: ${T.runtimeType} → $message');
   }
 
   // Helper methods for logging
-  static void i<T>(String message) => _log<T>(message: message);
-  static void d<T>(String message) => _log<T>(message: message, level: Level.debug);
-  // void e(String message, [Object? error, StackTrace? stackTrace]) => _logger.severe(message, error, stackTrace);
+  static void i(String message) => _log(message: message);
+  static void d(String message) => _log(message: message, level: Level.debug);
+  static void e(String message, {StackTrace? stackTrace}) => _log(
+        message: message,
+        level: Level.error,
+        stackTrace: stackTrace,
+      );
 }

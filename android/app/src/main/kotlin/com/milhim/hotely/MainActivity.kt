@@ -1,4 +1,4 @@
-package com.example.hotely
+package com.milhim.hotely
 
 import io.flutter.embedding.android.FlutterActivity
 
