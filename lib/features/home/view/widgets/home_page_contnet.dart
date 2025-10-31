@@ -14,11 +14,29 @@ class HomeContent extends StatefulWidget {
 
 class HomeContentState extends State<HomeContent> {
   final TextEditingController _controller = TextEditingController();
+  final ScrollController _scrollController = ScrollController();
+
+  @override
+  void initState() {
+    super.initState();
+    _scrollController.addListener(_onScroll);
+  }
 
   @override
   void dispose() {
+    _scrollController.removeListener(_onScroll);
+    _scrollController.dispose();
     _controller.dispose();
     super.dispose();
+  }
+
+  void _onScroll() {
+    if (_scrollController.position.pixels >= _scrollController.position.maxScrollExtent * 0.8) {
+      final state = context.read<HomeCubit>().state;
+      if (state is HomeLoaded && state.hasMore && !state.isLoadingMore) {
+        context.read<HomeCubit>().loadMore();
+      }
+    }
   }
 
   @override
@@ -68,8 +86,25 @@ class HomeContentState extends State<HomeContent> {
                   return const Center(child: Text('No hotels found'));
                 }
                 return ListView.builder(
-                  itemCount: state.hotels.length,
-                  itemBuilder: (context, index) => HotelCard(hotel: state.hotels[index]),
+                  controller: _scrollController,
+                  itemCount: state.hotels.length + (state.hasMore ? 1 : 0),
+                  itemBuilder: (context, index) {
+                    if (index >= state.hotels.length) {
+                      return Padding(
+                        padding: const EdgeInsets.all(16.0),
+                        child: Center(
+                          child: state.isLoadingMore
+                              ? const CircularProgressIndicator()
+                              : ElevatedButton(
+                                  onPressed:
+                                      state.hasMore && !state.isLoadingMore ? () => context.read<HomeCubit>().loadMore() : null,
+                                  child: const Text('Load More'),
+                                ),
+                        ),
+                      );
+                    }
+                    return HotelCard(hotel: state.hotels[index]);
+                  },
                 );
               }
               return const SizedBox.shrink();

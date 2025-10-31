@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hotely/core/router/app_routes.dart';
 import 'package:hotely/core/theme/app_theme.dart';
+import 'package:hotely/features/home/view_model/home_cubit.dart';
 
 import '../widgets/home_page_contnet.dart';
 
@@ -25,7 +27,10 @@ class HomePage extends StatelessWidget {
           const SizedBox(width: 8),
         ],
       ),
-      body: const HomeContent(),
+      body: RefreshIndicator(
+        onRefresh: () => BlocProvider.of<HomeCubit>(context).searchHotels(""),
+        child: const HomeContent(),
+      ),
     );
   }
 }

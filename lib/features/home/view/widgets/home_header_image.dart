@@ -1,6 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:hotely/core/theme/app_theme.dart';
+import 'package:hotely/features/home/view/widgets/no_image_widget.dart';
 
 class HomeHeaderImage extends StatelessWidget {
   final String imageUrl;
@@ -18,20 +19,10 @@ class HomeHeaderImage extends StatelessWidget {
                 imageUrl: imageUrl,
                 fit: BoxFit.cover,
                 errorWidget: (context, url, error) {
-                  return Container(
-                    color: AppThemes.lightAccent.withOpacity(0.4),
-                    child: const Center(
-                      child: Icon(Icons.hotel, size: 48, color: Colors.white),
-                    ),
-                  );
+                  return const NoImageWidget();
                 },
               )
-            : Container(
-                color: AppThemes.lightAccent.withOpacity(0.4),
-                child: const Center(
-                  child: Icon(Icons.hotel, size: 48, color: Colors.white),
-                ),
-              ),
+            : const NoImageWidget(),
       ),
     );
   }

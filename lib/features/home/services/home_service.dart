@@ -2,7 +2,7 @@ import 'package:hotely/core/exception/app_exception.dart';
 import 'package:hotely/core/services/api_service.dart';
 import 'package:hotely/core/utils/api_constants.dart';
 import 'package:hotely/core/utils/logger.dart';
-import 'package:hotely/features/home/models/hotel_model.dart';
+import 'package:hotely/features/home/models/hotel_search_response.dart';
 
 class HomeService {
   HomeService._internal();
@@ -13,10 +13,11 @@ class HomeService {
 
   final ApiService _apiService = ApiService();
 
-  Future<List<HotelModel>> searchHotels({
+  Future<HotelSearchResponse> searchHotels({
     required String query,
     String currency = "USD",
     int limit = 5,
+    List<String>? excludedHotels,
   }) async {
     final Map<String, dynamic> body = {
       "action": K_LIST_HOTELS_ACTION,
@@ -28,7 +29,7 @@ class HomeService {
           "adults": 2,
           "children": 0,
           "searchType": "hotelIdSearch",
-          "searchQuery": ["qyhZqzVt"],
+          "searchQuery": excludedHotels != null && excludedHotels.isNotEmpty ? [excludedHotels.first] : ["qyhZqzVt"],
           "accommodation": ["all"],
           "arrayOfExcludedSearchType": ["street"],
           "highPrice": "3000000",
@@ -42,18 +43,11 @@ class HomeService {
     };
 
     try {
-      final List<HotelModel> hotels = await _apiService.post<List<HotelModel>>(
+      final HotelSearchResponse response = await _apiService.post<HotelSearchResponse>(
         data: body,
-        fromJson: (json) {
-          final List<dynamic> list = (json['arrayOfHotelList'] ?? []) as List<dynamic>;
-          return list
-              .map(
-                (e) => HotelModel.fromJson(e),
-              )
-              .toList();
-        },
+        fromJson: (json) => HotelSearchResponse.fromJson(json),
       );
-      return hotels;
+      return response;
     } on ApiException catch (e) {
       Logger.e("searchHotels - ${e.message}");
       throw HomeException(message: e.message);
