@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hotely/core/router/app_routes.dart';
+import 'package:hotely/features/home/view_model/home_cubit.dart';
 import 'package:hotely/features/splash/view/widgets/splash_logo_widget.dart';
 import 'package:hotely/features/splash/view_model/splash_cubit.dart';
 
@@ -59,6 +60,7 @@ class _SplashPageState extends State<SplashPage> with SingleTickerProviderStateM
             ModalRoute.withName('/'),
           );
         } else if (state is SplashNavigateToHome) {
+          BlocProvider.of<HomeCubit>(context).searchHotels("");
           Navigator.pushNamedAndRemoveUntil(
             context,
             AppRoutes.home,

@@ -1,6 +1,9 @@
 import 'package:dio/dio.dart';
+import 'package:hotely/core/exception/api_excpetions.dart';
 import 'package:hotely/core/exception/app_exception.dart';
+import 'package:hotely/core/services/shared_pref_service.dart';
 import 'package:hotely/core/utils/api_constants.dart';
+import 'package:hotely/core/utils/constants.dart';
 
 class ApiService {
   static final ApiService _instance = ApiService._internal();
@@ -13,9 +16,14 @@ class ApiService {
 
   ApiService._internal() {
     _dio = Dio(BaseOptions(
+      method: "POST",
       baseUrl: K_BASE_URL,
-      headers: {'Content-Type': 'application/json', 'authtoken': K_API_TOKEN},
-      connectTimeout: const Duration(milliseconds: 15000),
+      headers: {
+        'Content-Type': 'application/json',
+        'authtoken': K_API_TOKEN,
+        'visitortoken': SharedPref.instance.getString(K_VISITOR_TOKEN_KEY),
+      },
+      connectTimeout: const Duration(milliseconds: 30000),
     ));
   }
 
@@ -38,9 +46,24 @@ class ApiService {
         throw ApiException(message: 'HTTP error: ${response.statusCode}');
       }
     } on DioException catch (e) {
-      throw ApiException(message: e.message ?? 'Network error');
+      _mapDioException(e);
+      throw UnknownApiException(message: 'Unexpected network error occurred.');
     } catch (e) {
       throw ApiException(message: 'Unexpected error: ${e.toString()}');
+    }
+  }
+
+  void _mapDioException(DioException e) {
+    if (e.type == DioExceptionType.connectionTimeout ||
+        e.type == DioExceptionType.sendTimeout ||
+        e.type == DioExceptionType.receiveTimeout) {
+      throw TimeoutException(message: 'Connection timed out. Please try again.');
+    } else if (e.type == DioExceptionType.badResponse) {
+      throw ServerException(message: 'Server returned an invalid response.');
+    } else if (e.type == DioExceptionType.connectionError) {
+      throw NetworkException(message: 'No internet connection.');
+    } else if (e.type == DioExceptionType.cancel) {
+      throw ApiException(message: 'Request was cancelled.');
     }
   }
 }

@@ -9,6 +9,7 @@ import 'package:hotely/core/utils/snack_bar_manager.dart';
 import 'package:hotely/core/widgets/custom_button.dart';
 import 'package:hotely/core/widgets/loading_widget.dart';
 import 'package:hotely/features/auth/view_model/auth_cubit.dart';
+import 'package:hotely/features/home/view_model/home_cubit.dart';
 
 class LoginPage extends StatelessWidget {
   const LoginPage({super.key});
@@ -84,6 +85,7 @@ class LoginPage extends StatelessWidget {
                           }
                           if (state is GoogleAuthSuccess) {
                             SnackBarManager.showSuccess(context, "Signed In Success!");
+                            BlocProvider.of<HomeCubit>(context).searchHotels("");
                             Navigator.of(context).pushReplacementNamed(AppRoutes.home);
                           }
                         },

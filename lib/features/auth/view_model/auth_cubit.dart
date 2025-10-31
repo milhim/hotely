@@ -22,6 +22,7 @@ class AuthCubit extends Cubit<AuthState> {
       final userModel = await _authService.signInWithGoogle();
       emit(GoogleAuthSuccess(userModel: userModel!));
     } on AuthException catch (e) {
+      Logger.e(e.message.toString());
       emit(GoogleAuthFailure(message: e.message));
     } catch (e) {
       Logger.e(e.toString());

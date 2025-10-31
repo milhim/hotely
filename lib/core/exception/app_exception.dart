@@ -11,3 +11,7 @@ class AuthException extends AppException {
 class ApiException extends AppException {
   ApiException({required super.message});
 }
+
+class HomeException extends AppException {
+  HomeException({required super.message});
+}

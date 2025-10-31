@@ -5,6 +5,7 @@ import 'package:hotely/core/models/device_info_model.dart';
 import 'package:hotely/core/services/api_service.dart';
 import 'package:hotely/core/services/device_info_service.dart';
 import 'package:hotely/core/services/shared_pref_service.dart';
+import 'package:hotely/core/utils/api_constants.dart';
 import 'package:hotely/core/utils/constants.dart';
 import 'package:hotely/core/utils/logger.dart';
 import 'package:hotely/features/auth/models/user_model.dart';
@@ -66,7 +67,7 @@ class AuthService {
 
   Future<void> _registerDevice(DeviceInfoModel deviceInfo) async {
     final Map<String, dynamic> body = {
-      "action": "deviceRegister",
+      "action": K_DEVICE_REGISTER_ACTION,
       "deviceRegister": deviceInfo.toJson(),
     };
 
