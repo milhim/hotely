@@ -19,14 +19,16 @@ dependencies:
   firebase_core: ^4.1.1
   #cahce data
   shared_preferences: 2.5.2
-
+  # api calls
+  dio: ^5.9.0
 
   cupertino_icons: ^1.0.8
+  # device info
+  device_info_plus: 11.2.2
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
-
   flutter_lints: ^4.0.0
 
 flutter:

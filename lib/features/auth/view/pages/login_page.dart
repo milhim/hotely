@@ -44,12 +44,19 @@ class LoginPage extends StatelessWidget {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      // Image.asset(
-                      //   "assets/icons/login_logo.gif",
-                      //   width: 88,
-                      //   height: 88,
-                      // ),
-
+                      Container(
+                        width: 100,
+                        height: 100,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(90),
+                          color: Theme.of(context).colorScheme.surface,
+                        ),
+                        child: Image.asset(
+                          "assets/icons/logo.png",
+                          width: 100,
+                          height: 100,
+                        ),
+                      ),
                       const SizedBox(height: 16),
                       Text(
                         'Welcome to Hotely',
