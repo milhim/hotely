@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:hotely/core/theme/app_theme.dart';
 import 'package:hotely/features/home/models/hotel_model.dart';
+import 'package:hotely/features/home/view/widgets/home_header_image.dart';
 
 class HotelCard extends StatelessWidget {
   final HotelModel hotel;
@@ -16,7 +17,7 @@ class HotelCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _HeaderImage(imageUrl: hotel.imageUrl),
+            HomeHeaderImage(imageUrl: hotel.imageUrl),
             Padding(
               padding: const EdgeInsets.all(12.0),
               child: Column(
@@ -77,29 +78,3 @@ class HotelCard extends StatelessWidget {
     return parts.join(', ');
   }
 }
-
-class _HeaderImage extends StatelessWidget {
-  final String imageUrl;
-  const _HeaderImage({required this.imageUrl});
-
-  @override
-  Widget build(BuildContext context) {
-    final hasImage = imageUrl.trim().isNotEmpty;
-    return ClipRRect(
-      borderRadius: const BorderRadius.only(topLeft: Radius.circular(12), topRight: Radius.circular(12)),
-      child: AspectRatio(
-        aspectRatio: 16 / 9,
-        child: hasImage
-            ? Image.network(imageUrl, fit: BoxFit.cover)
-            : Container(
-                color: AppThemes.lightAccent.withOpacity(0.4),
-                child: const Center(
-                  child: Icon(Icons.hotel, size: 48, color: Colors.white),
-                ),
-              ),
-      ),
-    );
-  }
-}
-
-

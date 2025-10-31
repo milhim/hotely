@@ -29,4 +29,18 @@ class AuthCubit extends Cubit<AuthState> {
       emit(GoogleAuthFailure(message: "Unexpected error occurred!"));
     }
   }
+
+  Future<void> signOutAndClearCache() async {
+    emit(LogoutLoading());
+    try {
+      await _authService.signOut();
+      await SharedPref.instance.remove(K_USER_MODEL_KEY);
+      await SharedPref.instance.remove(K_DEVICE_INFO_KEY);
+      await SharedPref.instance.remove(K_VISITOR_TOKEN_KEY);
+      emit(LogoutSuccess());
+    } on Exception catch (e) {
+      Logger.e(e.toString());
+      emit(LogoutFailure());
+    }
+  }
 }
